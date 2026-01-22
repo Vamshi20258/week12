@@ -28,4 +28,11 @@ public class OrderEvent {
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
+
+    public void setStatus(String inventoryApproved) {
+    }
+
+    public String getOrderId() {
+        return "";
+    }
 }
