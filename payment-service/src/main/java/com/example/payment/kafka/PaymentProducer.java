@@ -1,27 +1,28 @@
 package com.example.payment.kafka;
 
-import com.example.payment.dto.InventoryEvent;
+import com.example.payment.dto.PaymentEvent;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentProducer {
 
-    private final KafkaTemplate<String, Object> kafkaTemplate;
+    private final KafkaTemplate<String, PaymentEvent> kafkaTemplate;
 
-    public PaymentProducer(KafkaTemplate<String, Object> kafkaTemplate) {
+    public PaymentProducer(KafkaTemplate<String, PaymentEvent> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void sendPaymentSuccess(InventoryEvent event) {
+    public void sendPaymentSuccess(PaymentEvent event) {
         event.setStatus("PAYMENT_SUCCESS");
         kafkaTemplate.send("payment-success", event);
-        System.out.println("✅ Payment success event sent");
+        System.out.println("💰 PAYMENT SUCCESS EVENT SENT");
     }
 
-    public void sendPaymentFailed(InventoryEvent event) {
+    public void sendPaymentFailed(PaymentEvent event) {
         event.setStatus("PAYMENT_FAILED");
         kafkaTemplate.send("payment-failed", event);
-        System.out.println("❌ Payment failed event sent");
+        System.out.println("❌ PAYMENT FAILED EVENT SENT");
     }
 }
+
