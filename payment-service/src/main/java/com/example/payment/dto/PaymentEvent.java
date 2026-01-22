@@ -1,6 +1,6 @@
 package com.example.payment.dto;
 
-public class InventoryEvent {
+public class PaymentEvent {
 
     private Long orderId;
     private String product;
